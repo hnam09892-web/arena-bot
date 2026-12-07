@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080d1d"><title>ARENA BOT: LAST STAND</title>
+<style>
+:root{--bg:#080d1d;--panel:#111b35;--line:#28385e;--cyan:#69f5e4;--violet:#a58cff;--gold:#ffd36d;--muted:#9aabca}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#263b71 0,#0b1228 42%,#070b18 100%);color:#f4f7ff;font-family:Inter,system-ui,Arial,sans-serif}button{font:inherit;cursor:pointer;color:inherit}.wrap{max-width:1080px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.logo{font-weight:950;letter-spacing:2px;color:var(--cyan)}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:#c2cce4;font-size:12px}.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;margin:20px 0}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:900}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.02;margin:8px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:650px;line-height:1.6;margin:8px 0}.best{background:#111b35;border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:right;min-width:120px}.best b{display:block;font-size:26px;color:var(--gold)}.game-shell{border:1px solid #31436d;background:rgba(13,22,46,.9);border-radius:22px;padding:12px;box-shadow:0 25px 70px #0007}.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.stat{background:#0b142b;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}.stat b{font-size:18px}.healthbar,.xpbar{height:7px;background:#273454;border-radius:20px;overflow:hidden;margin-top:6px}.healthbar i{display:block;height:100%;background:linear-gradient(90deg,#ff587d,#ffad72);width:100%}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#55e6d6,#9d8cff);width:0%}canvas{display:block;width:100%;height:min(62vh,590px);min-height:340px;background:radial-gradient(circle at center,#17264a,#0b1227 70%);border:1px solid #26385f;border-radius:15px;touch-action:none}.bottom-hud{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 3px 2px;color:var(--muted);font-size:12px}.controls{display:none;justify-content:space-between;align-items:end;padding:12px 8px 5px;touch-action:none}.stick{width:116px;height:116px;border:1px solid #49618c;background:#182747bb;border-radius:50%;position:relative;touch-action:none}.knob{position:absolute;width:48px;height:48px;left:33px;top:33px;border-radius:50%;background:linear-gradient(145deg,var(--cyan),#5487d9);box-shadow:0 0 24px #69f5e477}.dash{width:78px;height:78px;border-radius:50%;border:1px solid #6b61a8;background:linear-gradient(145deg,#443c85,#1b2e58);font-weight:900;color:#fff;box-shadow:0 0 25px #9475ff44}.dash:disabled{opacity:.4}.overlay{position:fixed;inset:0;background:#050917d9;display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}.modal{width:min(560px,100%);background:linear-gradient(145deg,#18264a,#10182f);border:1px solid #465b8d;border-radius:22px;padding:25px;box-shadow:0 25px 100px #000b}.modal h2{font-size:30px;margin:6px 0 10px}.modal p{color:var(--muted);line-height:1.6}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:900;background:linear-gradient(100deg,var(--cyan),#91c7ff);color:#071322}.btn.alt{background:#1a2a50;border:1px solid #405582;color:#edf3ff}.btnrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.upgrade{background:#0d1831;border:1px solid #3a4d79;border-radius:14px;padding:14px;text-align:left;min-height:130px}.upgrade b{display:block;color:var(--cyan);margin:8px 0}.upgrade small{color:var(--muted);line-height:1.4}.hidden{display:none!important}.footer{color:#8191b2;font-size:12px;line-height:1.6;padding:18px 3px}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.how article{background:#111b35;border:1px solid var(--line);border-radius:14px;padding:14px}.how b{display:block;margin:6px 0}.how p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+@media(max-width:650px){.wrap{padding:12px}.hero{grid-template-columns:1fr}.best{text-align:left;width:max-content}.hud{grid-template-columns:repeat(4,1fr)}.stat{padding:7px}.stat b{font-size:15px}.stat small{font-size:9px}.controls{display:flex}.bottom-hud{font-size:10px}.how{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.upgrade{min-height:0}.game-shell{padding:8px}canvas{height:52vh;min-height:300px}}
+</style></head><body><main class="wrap">
+<div class="top"><div class="logo">✦ ARENA BOT</div><span class="pill">LAST STAND · ALPHA 2.0</span></div>
+<section class="hero"><div><div class="eyebrow">SURVIVE · EVOLVE · DOMINATE</div><h1>Đấu trường cuối cùng.<br><span>Chỉ kẻ sống sót chiến thắng.</span></h1><p>Đối mặt từng đợt sinh vật máy, thu thập lõi năng lượng, chọn nâng cấp và sống sót qua 90 giây. Mỗi trận là một cách xây dựng sức mạnh khác nhau.</p></div><div class="best">KỶ LỤC CAO NHẤT<b id="bestTop">0</b><small>điểm</small></div></section>
+<section class="game-shell">
+<div class="hud">
+ <div class="stat"><small>THỜI GIAN</small><b id="time">90s</b></div>
+ <div class="stat"><small>HP</small><b id="hp">100</b><div class="healthbar"><i id="hpbar"></i></div></div>
+ <div class="stat"><small>CẤP ĐỘ</small><b id="level">1</b><div class="xpbar"><i id="xpbar"></i></div></div>
+ <div class="stat"><small>ĐIỂM</small><b id="score">0</b></div>
+</div>
+<canvas id="arena" width="900" height="560" aria-label="Đấu trường sinh tồn"></canvas>
+<div class="bottom-hud"><span id="wave">ĐỢT 1 · THU THẬP NĂNG LƯỢNG</span><span id="weapon">⚡ Xung năng lượng · Tự động bắn</span></div>
+<div class="controls"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><button class="dash" id="dash">LƯỚT<br>SPACE</button></div>
+</section>
+<section class="how"><article>🕹️<b>Di chuyển & né tránh</b><p>PC: WASD hoặc phím mũi tên. Điện thoại: dùng cần điều khiển ảo.</p></article><article>⚡<b>Tự động chiến đấu</b><p>Vũ khí tự nhắm kẻ địch gần nhất. Tập trung di chuyển và sống sót.</p></article><article>💠<b>Nâng cấp chiến thuật</b><p>Nhặt lõi năng lượng để lên cấp, chọn một trong ba nâng cấp ngẫu nhiên.</p></article></section>
+<div class="footer">Bản thử nghiệm độc lập. Kỷ lục được lưu trên thiết bị hiện tại. Chưa có tài khoản, đấu mạng hoặc thanh toán. Không bán lợi thế thắng trận.</div>
+</main>
+<div class="overlay" id="start"><div class="modal"><div class="eyebrow">WELCOME TO THE LAST STAND</div><h2>Em trụ được bao lâu?</h2><p>90 giây sinh tồn. Drone sẽ truy đuổi, quái tăng tốc theo thời gian và Boss xuất hiện ở giây 60. Di chuyển liên tục, gom năng lượng và chọn nâng cấp khôn ngoan.</p><div class="btnrow"><button class="btn" id="startBtn">BẮT ĐẦU SINH TỒN</button><button class="btn alt" id="howBtn">CÁCH CHƠI</button></div><p id="help" class="hidden">Di chuyển bằng WASD / phím mũi tên hoặc cần ảo. Nhấn SPACE / nút LƯỚT để tăng tốc thoát hiểm (hồi chiêu 5 giây). Nhân vật tự bắn mục tiêu gần nhất.</p></div></div>
+<div class="overlay hidden" id="upgrade"><div class="modal"><div class="eyebrow">LEVEL UP · CHỌN 1 NÂNG CẤP</div><h2>Tiến hóa chiến binh</h2><p>Chọn một khả năng cho phần còn lại của trận đấu.</p><div class="cards" id="upgradeCards"></div></div></div>
+<div class="overlay hidden" id="end"><div class="modal"><div class="eyebrow">RUN COMPLETE</div><h2 id="endTitle">Hết lượt!</h2><p id="endText"></p><div class="btnrow"><button class="btn" id="retry">CHƠI LẠI</button><button class="btn alt" id="share">CHIA SẺ KẾT QUẢ</button></div></div></div>
+<script>
+(()=>{
+const canvas=document.getElementById('arena'),ctx=canvas.getContext('2d'),W=900,H=560;
+const $=id=>document.getElementById(id);
+let state='menu',last=0,elapsed=0,spawn=0,fire=0,score=0,level=1,xp=0,xpNeed=6,kills=0,bossSpawned=false,shake=0;
+let player,enemies=[],shots=[],enemyShots=[],orbs=[],particles=[],keys={},joy={x:0,y:0},dashCd=0,upgrades={damage:1,rate:1,speed:1,maxhp:100,magnet:1};
+const bestKey='arena_laststand_best';
+$('bestTop').textContent=localStorage.getItem(bestKey)||0;
+const rand=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function reset(){elapsed=0;spawn=0;fire=0;score=0;level=1;xp=0;xpNeed=6;kills=0;bossSpawned=false;dashCd=0;shake=0;upgrades={damage:1,rate:1,speed:1,maxhp:100,magnet:1};player={x:W/2,y:H/2,r:13,hp:100,maxhp:100,speed:220,inv:0,dash:0,angle:0};enemies=[];shots=[];enemyShots=[];orbs=[];particles=[];updateHud();state='playing';$('start').classList.add('hidden');$('end').classList.add('hidden');$('upgrade').classList.add('hidden')}
+function updateHud(){$('time').textContent=Math.max(0,Math.ceil(90-elapsed))+'s';$('hp').textContent=Math.ceil(player?.hp||0);$('hpbar').style.width=clamp((player?.hp||0)/(player?.maxhp||100)*100,0,100)+'%';$('level').textContent=level;$('xpbar').style.width=(xp/xpNeed*100)+'%';$('score').textContent=score;$('wave').textContent='ĐỢT '+(1+Math.floor(elapsed/20))+' · '+kills+' KẺ ĐỊCH';}
+function particle(x,y,color,n=7){for(let i=0;i<n;i++)particles.push({x,y,vx:rand(-130,130),vy:rand(-130,130),life:rand(.2,.55),max:.55,color})}
+function spawnEnemy(type){let side=Math.floor(Math.random()*4),x=side===0?rand(0,W):side===1?W:side===2?rand(0,W):0,y=side===0?0:side===1?rand(0,H):side===2?H:rand(0,H);let scale=1+elapsed/100;
+let e={x,y,type,r:type==='tank'?21:type==='boss'?42:type==='runner'?10:14,hp:(type==='tank'?7:type==='boss'?95:type==='runner'?2:3)*scale,max:(type==='tank'?7:type==='boss'?95:type==='runner'?2:3)*scale,speed:(type==='tank'?43:type==='boss'?48:type==='runner'?115:66)*Math.min(1.7,scale),hit:0,shoot:rand(1,2),phase:0};enemies.push(e)}
+function nearest(){let target=null,d=1e9;for(const e of enemies){const z=dist(player,e);if(z<d){d=z;target=e}}return target}
+function fireShot(){let e=nearest();if(!e)return;let a=Math.atan2(e.y-player.y,e.x-player.x);shots.push({x:player.x,y:player.y,vx:Math.cos(a)*510,vy:Math.sin(a)*510,r:5,life:1.4,damage:upgrades.damage})}
+function hurt(n){if(player.inv>0||player.dash>0)return;player.hp-=n;player.inv=.55;shake=8;particle(player.x,player.y,'#ff668e',10);if(player.hp<=0)finish(false)}
+function collect(o){xp+=o.value;score+=o.value*4;particle(o.x,o.y,'#69f5e4',5);if(xp>=xpNeed){xp-=xpNeed;level++;xpNeed=Math.ceil(xpNeed*1.32);showUpgrades()}}
+const choices=[
+ {name:'Nòng plasma',desc:'Tăng 35% sát thương mỗi phát.',icon:'⚡',apply:()=>upgrades.damage*=1.35},
+ {name:'Tốc xạ',desc:'Bắn nhanh hơn 22%.',icon:'🔥',apply:()=>upgrades.rate*=1.22},
+ {name:'Động cơ phản lực',desc:'Di chuyển nhanh hơn 15%.',icon:'💨',apply:()=>upgrades.speed*=1.15},
+ {name:'Lõi sinh học',desc:'Hồi 30 HP và tăng 15 HP tối đa.',icon:'💚',apply:()=>{player.maxhp+=15;player.hp=Math.min(player.maxhp,player.hp+30)}},
+ {name:'Nam châm năng lượng',desc:'Hút lõi từ xa hơn 45%.',icon:'🧲',apply:()=>upgrades.magnet*=1.45},
+ {name:'Giáp cộng hưởng',desc:'Giảm 15% sát thương nhận vào.',icon:'🛡️',apply:()=>player.armor=(player.armor||0)+.15}
+];
+function showUpgrades(){state='upgrade';let arr=[...choices].sort(()=>Math.random()-.5).slice(0,3);$('upgradeCards').innerHTML='';arr.forEach(c=>{let b=document.createElement('button');b.className='upgrade';b.innerHTML='<div style="font-size:25px">'+c.icon+'</div><b>'+c.name+'</b><small>'+c.desc+'</small>';b.onclick=()=>{c.apply();state='playing';$('upgrade').classList.add('hidden');updateHud()};$('upgradeCards').appendChild(b)});$('upgrade').classList.remove('hidden')}
+function finish(win){if(state==='ended')return;state='ended';let survived=Math.min(90,Math.floor(elapsed));score+=Math.floor(survived*3)+kills*12;let best=Math.max(score,Number(localStorage.getItem(bestKey)||0));localStorage.setItem(bestKey,best);$('bestTop').textContent=best;$('endTitle').textContent=win?'ĐẤU TRƯỜNG ĐÃ ĐƯỢC CHINH PHỤC!':'CHIẾN BINH ĐÃ GỤC NGÃ';$('endText').textContent='Sống sót '+survived+'/90 giây · Hạ '+kills+' kẻ địch · Cấp '+level+' · Điểm trận: '+score+'. Kỷ lục thiết bị: '+best+'.';$('end').classList.remove('hidden')}
+function update(dt){if(state!=='playing')return;elapsed+=dt;if(elapsed>=90){finish(true);return}dashCd=Math.max(0,dashCd-dt);player.inv=Math.max(0,player.inv-dt);player.dash=Math.max(0,player.dash-dt);
+let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0)+joy.x,dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0)+joy.y;let m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}let speed=player.speed*upgrades.speed*(player.dash>0?3.3:1);player.x=clamp(player.x+dx*speed*dt,player.r,W-player.r);player.y=clamp(player.y+dy*speed*dt,player.r,H-player.r);
+spawn-=dt;if(spawn<=0){spawn=Math.max(.34,1.15-elapsed*.008);let type=elapsed>35&&Math.random()<.22?'runner':elapsed>20&&Math.random()<.18?'tank':'drone';spawnEnemy(type)}
+if(elapsed>=60&&!bossSpawned){bossSpawned=true;spawnEnemy('boss');$('wave').textContent='BOSS ĐÃ XUẤT HIỆN!'}
+fire-=dt;if(fire<=0){fire=.48/upgrades.rate;fireShot()}
+for(const e of enemies){let a=Math.atan2(player.y-e.y,player.x-e.x),d=dist(player,e);if(e.type==='boss'){e.phase+=dt;e.x+=Math.cos(a)*e.speed*dt;e.y+=Math.sin(a)*e.speed*dt;e.shoot-=dt;if(e.shoot<=0){e.shoot=1.5;for(let k=0;k<8;k++){let an=k*Math.PI/4;enemyShots.push({x:e.x,y:e.y,vx:Math.cos(an)*155,vy:Math.sin(an)*155,r:6,life:3,damage:9})}}}else{e.x+=Math.cos(a)*e.speed*dt;e.y+=Math.sin(a)*e.speed*dt}
+if(d<e.r+player.r){hurt(e.type==='boss'?20:e.type==='tank'?18:10);e.x-=Math.cos(a)*20;e.y-=Math.sin(a)*20}}
+for(const s of shots){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;for(const e of enemies){if(e.hp>0&&dist(s,e)<s.r+e.r){e.hp-=s.damage;s.life=0;particle(s.x,s.y,'#76f4e7',3);if(e.hp<=0){kills++;score+=e.type==='boss'?500:e.type==='tank'?35:15;orbs.push({x:e.x,y:e.y,value:e.type==='boss'?15:e.type==='tank'?3:1,r:7});particle(e.x,e.y,e.type==='boss'?'#b18cff':'#ff8dba',12)}}}}shots=shots.filter(s=>s.life>0&&s.x>-20&&s.x<W+20&&s.y>-20&&s.y<H+20);enemies=enemies.filter(e=>e.hp>0);
+for(const s of enemyShots){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;if(dist(s,player)<s.r+player.r){hurt(Math.max(1,s.damage*(1-(player.armor||0))));s.life=0}}enemyShots=enemyShots.filter(s=>s.life>0&&s.x>-20&&s.x<W+20&&s.y>-20&&s.y<H+20);
+for(const o of orbs){let d=dist(o,player);if(d<105*upgrades.magnet){let a=Math.atan2(player.y-o.y,player.x-o.x),v=d<35?260:170;o.x+=Math.cos(a)*v*dt;o.y+=Math.sin(a)*v*dt}if(d<player.r+o.r+5){o.got=true;collect(o)}}orbs=orbs.filter(o=>!o.got);
+for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;p.vx*=.96;p.vy*=.96}particles=particles.filter(p=>p.life>0);
+updateHud()}
+const stars=Array.from({length:105},()=>({x:Math.random()*W,y:Math.random()*H,r:rand(.5,2),a:rand(.18,.75),p:rand(0,6.28)}));
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ const bg=ctx.createRadialGradient(W*.5,H*.45,15,W*.5,H*.45,W*.72);bg.addColorStop(0,'#1b2d59');bg.addColorStop(.55,'#101d3d');bg.addColorStop(1,'#070d20');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.save();
+ if(shake>0){ctx.translate(rand(-shake,shake),rand(-shake,shake));shake*=.82}
+ // Ambient stars and distant nebula
+ for(const st of stars){ctx.globalAlpha=st.a*(.72+.28*Math.sin(elapsed*1.7+st.p));ctx.fillStyle='#b8d9ff';ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+ const glow=ctx.createRadialGradient(W*.5,H*.5,20,W*.5,H*.5,280);glow.addColorStop(0,'#263d70aa');glow.addColorStop(1,'#17264a00');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+ // Arena floor grid with perspective fade
+ ctx.save();ctx.strokeStyle='#4b72a8';ctx.lineWidth=1;
+ for(let x=0;x<W;x+=38){ctx.globalAlpha=.08+(.12*Math.abs(x-W/2)/(W/2));ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+ for(let y=0;y<H;y+=38){ctx.globalAlpha=.07+.1*y/H;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.restore();
+ // Glowing perimeter
+ ctx.shadowColor='#54dff0';ctx.shadowBlur=22;ctx.strokeStyle='#477ab0';ctx.lineWidth=3;ctx.strokeRect(9,9,W-18,H-18);ctx.shadowBlur=0;
+ ctx.strokeStyle='#6b68d4';ctx.globalAlpha=.28;ctx.lineWidth=1;ctx.strokeRect(22,22,W-44,H-44);ctx.globalAlpha=1;
+ // Energy cores
+ for(const o of orbs){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(elapsed*2);ctx.shadowColor='#69f5e4';ctx.shadowBlur=20;ctx.fillStyle='#8affed';ctx.beginPath();ctx.moveTo(0,-o.r-3);ctx.lineTo(o.r,0);ctx.lineTo(0,o.r+3);ctx.lineTo(-o.r,0);ctx.closePath();ctx.fill();ctx.strokeStyle='#e2fffb';ctx.lineWidth=1;ctx.stroke();ctx.restore()}
+ // Player projectiles
+ for(const q of shots){ctx.save();ctx.translate(q.x,q.y);ctx.rotate(Math.atan2(q.vy,q.vx));ctx.shadowColor='#67fff0';ctx.shadowBlur=20;const g=ctx.createLinearGradient(-12,0,8,0);g.addColorStop(0,'#5b8eff00');g.addColorStop(1,'#d9fff9');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,12,3.5,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+ for(const q of enemyShots){ctx.save();ctx.shadowColor='#ff4f9b';ctx.shadowBlur=18;ctx.fillStyle='#ff9fbc';ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,Math.PI*2);ctx.fill();ctx.restore()}
+ // Enemies with distinct silhouettes
+ for(const e of enemies){ctx.save();ctx.translate(e.x,e.y);const pulse=1+.07*Math.sin(elapsed*6+e.x);
+ ctx.shadowBlur=e.type==='boss'?32:18;ctx.shadowColor=e.type==='boss'?'#a56aff':e.type==='tank'?'#ff9b61':'#ff5e91';
+ if(e.type==='boss'){
+   ctx.rotate(elapsed*.45);ctx.fillStyle='#6e4db3';ctx.strokeStyle='#d4b5ff';ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<12;i++){let a=i*Math.PI/6,r=i%2?31:43;let x=Math.cos(a)*r,y=Math.sin(a)*r; i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.fillStyle='#241d4b';ctx.beginPath();ctx.arc(0,0,23,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffb6ec';ctx.beginPath();ctx.arc(-8,-3,4,0,Math.PI*2);ctx.arc(8,-3,4,0,Math.PI*2);ctx.fill();
+   ctx.rotate(-elapsed*.9);for(let i=0;i<4;i++){ctx.rotate(Math.PI/2);ctx.fillStyle='#bda0ff';ctx.fillRect(39,-4,15,8)}
+   ctx.shadowBlur=0;ctx.fillStyle='#222b4b';ctx.fillRect(-47,-62,94,7);ctx.fillStyle='#ff6aab';ctx.fillRect(-47,-62,94*e.hp/e.max,7);
+ }else if(e.type==='tank'){
+   ctx.rotate(Math.PI/4);ctx.fillStyle='#b96b45';ctx.strokeStyle='#ffc18b';ctx.lineWidth=2;ctx.fillRect(-15,-15,30,30);ctx.strokeRect(-15,-15,30,30);ctx.fillStyle='#ffe0b0';ctx.fillRect(-5,-5,10,10);
+ }else if(e.type==='runner'){
+   ctx.rotate(Math.atan2(player.y-e.y,player.x-e.x));ctx.fillStyle='#ff527f';ctx.beginPath();ctx.moveTo(18,0);ctx.lineTo(-10,-9);ctx.lineTo(-5,0);ctx.lineTo(-10,9);ctx.closePath();ctx.fill();ctx.fillStyle='#ffd2e0';ctx.beginPath();ctx.arc(5,0,3,0,Math.PI*2);ctx.fill();
+ }else{
+   ctx.scale(pulse,pulse);ctx.fillStyle='#c64f87';ctx.strokeStyle='#ff9bc6';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4,r=i%2?11:17;let x=Math.cos(a)*r,y=Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#fff0f7';ctx.beginPath();ctx.arc(0,0,4,0,Math.PI*2);ctx.fill();
+ }
+ ctx.restore()}
+ // Combat particles
+ for(const p of particles){ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.shadowColor=p.color;ctx.shadowBlur=10;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2.5+2*p.life/p.max,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}ctx.globalAlpha=1;
+ // Player ship, engine flame and protective ring
+ if(player){ctx.save();ctx.translate(player.x,player.y);let target=nearest();let angle=target?Math.atan2(target.y-player.y,target.x-player.x):0;ctx.rotate(angle);
+ ctx.globalAlpha=.7;ctx.fillStyle='#52d8ff';ctx.shadowColor='#52d8ff';ctx.shadowBlur=20;ctx.beginPath();ctx.moveTo(-13,0);ctx.lineTo(-25,-5-rand(0,3));ctx.lineTo(-20,0);ctx.lineTo(-25,5+rand(0,3));ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+ ctx.shadowColor='#65f5e4';ctx.shadowBlur=26;let ship=ctx.createLinearGradient(-13,-13,15,13);ship.addColorStop(0,'#e6fffc');ship.addColorStop(.45,'#63f4e3');ship.addColorStop(1,'#5c80dc');ctx.fillStyle=ship;ctx.strokeStyle='#d8fffb';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(19,0);ctx.lineTo(-9,-13);ctx.lineTo(-5,-4);ctx.lineTo(-14,0);ctx.lineTo(-5,4);ctx.lineTo(-9,13);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#253c72';ctx.beginPath();ctx.ellipse(1,0,5,3,0,0,Math.PI*2);ctx.fill();ctx.restore();
+ if(player.inv>0||player.dash>0){ctx.strokeStyle=player.dash>0?'#c2a4ff':'#d6fff8';ctx.globalAlpha=.55+.35*Math.sin(elapsed*22);ctx.lineWidth=3;ctx.shadowColor='#9b8aff';ctx.shadowBlur=18;ctx.beginPath();ctx.arc(player.x,player.y,player.r+12,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;ctx.shadowBlur=0}
+ }
+ // Boss alert banner
+ if(bossSpawned&&elapsed>60&&elapsed<66){ctx.fillStyle='#ff6eaa';ctx.globalAlpha=.14+.12*Math.sin(elapsed*8);ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;ctx.fillStyle='#ffe2f0';ctx.font='900 24px system-ui';ctx.textAlign='center';ctx.fillText('⚠ BOSS ĐÃ XUẤT HIỆN ⚠',W/2,48)}
+ ctx.restore();
+}
+function loop(t){let dt=Math.min(.033,(t-last)/1000||0);last=t;if(state==='playing')update(dt);draw();requestAnimationFrame(loop)}
+function dash(){if(state!=='playing'||dashCd>0)return;player.dash=.22;player.inv=.28;dashCd=5;particle(player.x,player.y,'#9e8cff',12);$('dash').disabled=true;setTimeout(()=>$('dash').disabled=false,5000)}
+$('startBtn').onclick=()=>{reset()};$('howBtn').onclick=()=>$('help').classList.toggle('hidden');$('retry').onclick=()=>reset();$('dash').onclick=dash;window.addEventListener('keydown',e=>{keys[e.key]=true;if(e.key===' '){e.preventDefault();dash()}});window.addEventListener('keyup',e=>keys[e.key]=false);
+const stick=$('stick'),knob=$('knob');let active=false;function joyMove(e){let r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=38,l=Math.hypot(dx,dy);if(l>max){dx=dx/l*max;dy=dy/l*max}joy={x:dx/max,y:dy/max};knob.style.transform='translate('+dx+'px,'+dy+'px)'}stick.addEventListener('pointerdown',e=>{active=true;stick.setPointerCapture(e.pointerId);joyMove(e)});stick.addEventListener('pointermove',e=>{if(active)joyMove(e)});function joyEnd(){active=false;joy={x:0,y:0};knob.style.transform='translate(0,0)'}stick.addEventListener('pointerup',joyEnd);stick.addEventListener('pointercancel',joyEnd);
+$('share').onclick=async()=>{let msg='Tôi vừa sống sót '+Math.min(90,Math.floor(elapsed))+' giây trong ARENA BOT: LAST STAND, hạ '+kills+' kẻ địch và đạt '+score+' điểm. Bạn trụ được bao lâu? https://hnam09892-web.github.io/arena-bot/';try{if(navigator.share)await navigator.share({title:'ARENA BOT: LAST STAND',text:msg});else{await navigator.clipboard.writeText(msg);$('endText').textContent+=' Đã sao chép lời mời chia sẻ.'}}catch(e){}};
+requestAnimationFrame(loop);
+})();
+</script></body></html>
