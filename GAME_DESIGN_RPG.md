@@ -4,7 +4,15 @@
 Turn the existing survival prototype into a 2D top-down sci-fi action RPG. Keep the current browser + Android WebView delivery path so the project remains free to develop and easy to test. This is a staged redesign, not a claim that RPG systems are already implemented.
 
 ## Core fantasy
-The player is a newly awakened combat robot in a ruined orbital colony. The player explores hostile zones, accepts missions from the Resistance Hub, recovers lost reactor cores, upgrades their frame, and uncovers why the arena network turned hostile.
+The player is an anime-style young sci-fi hero in a ruined orbital colony, partnered with a customizable combat robot. The hero explores hostile zones, accepts missions from the Resistance Hub, recovers lost reactor cores, upgrades their gear and companion, and uncovers why the arena network turned hostile.
+
+## Anime character art direction
+- Character designs use a polished Japanese anime game aesthetic: expressive faces, distinctive hairstyles, readable silhouettes, dynamic poses and detailed sci-fi outfits.
+- Start with one selectable protagonist: a young futuristic pilot/warrior. Add alternate hero designs later when the core loop is proven.
+- The combat robot is a companion/mech with its own visual identity, not the only playable character.
+- Enemies and bosses use anime-inspired sci-fi designs with clear shapes and readable attack tells.
+- Use original character designs; do not copy named characters, costumes, logos or signature designs from existing anime franchises.
+- Keep sprites and effects legible on phone screens; prioritize strong outlines, limited color palettes and expressive portraits in menus.
 
 ## Main gameplay loop
 1. Return to the Hub and speak to mission terminals / NPCs.
@@ -37,7 +45,7 @@ The player is a newly awakened combat robot in a ruined orbital colony. The play
 - Desktop: WASD / arrow keys, mouse or keyboard skill keys.
 - Mobile: virtual joystick plus large skill buttons.
 - Portrait-friendly menus; landscape combat if the current layout supports it reliably.
-- Sci-fi ruined-colony art direction: dark navy environments, cyan energy, violet tech, warm gold loot indicators.
+- Anime sci-fi art direction: expressive anime portraits and character sprites against dark navy ruined-colony environments, with cyan energy, violet tech and warm gold loot indicators.
 
 ## Build sequence
 1. Replace the survival-only front menu with Hub, Character, Inventory, Mission Board.
