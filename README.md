@@ -1,27 +1,34 @@
-# ARENA BOT: LAST STAND — Alpha 2.0
+# ARENA BOT: GODS vs TITANS — RPG Prototype 0.1
 
-ARENA BOT is a browser-based, single-player survival arena game. The current main product is an action-survival game, not the earlier 10-question quiz.
+An original anime-inspired, single-player action RPG prototype about divine champions fighting ancient Titans.
 
-## Gameplay
-- Survive for up to 90 seconds in a sci-fi arena.
-- Move with WASD / arrow keys on desktop or the virtual joystick on touch devices.
-- The character automatically fires at the nearest enemy.
-- Dash to escape danger (5-second cooldown).
-- Defeat drones, runners, tanks and a boss that appears at 60 seconds.
-- Collect energy orbs, level up and choose one of three randomized upgrades.
-- Best score is stored locally in the current browser/device.
+## Current playable prototype
+- Choose one of two heroes: RYUEN or AIRA.
+- Choose among seven divine weapon styles: Solar Blade, Moonfang Daggers, Titanbreaker, Stormcaller Spear, Celestial Bow, Aether Twin Pistols, Astral Staff.
+- Top-down arena combat with keyboard controls (WASD / arrows) and mobile virtual joystick.
+- Weapon-specific attack behavior, enemy waves, XP orbs and level-up perks.
+- First chapter objective: defeat eight fallen enemies, then defeat Grahmor, the Titan Herald.
+- Boss has two phases and fires radial projectile patterns.
+- Local progress stored on the current browser/device.
 
-## Current limitations
-- Single-player only; no accounts, online leaderboard, multiplayer, server-side saves, cloud sync, or payment processing.
-- Local best score is device/browser-specific and can be cleared by the user.
-- Game balance and browser/device compatibility still require broader playtesting.
-- No real-money purchase is currently enabled.
+## Controls
+- Desktop: WASD or arrow keys to move; Space to dash.
+- Mobile: virtual joystick to move; LƯỚT button to dash.
+- Attacks are automatic toward the nearest enemy; weapon determines attack style.
 
-## Product validation before monetization
-1. Recruit 20–30 people to play several runs.
-2. Measure replay rate, average survival time, quit points, and sharing.
-3. Fix bugs and rebalance difficulty from playtest feedback.
-4. Test optional cosmetic packs or themed arena skins only after repeat play is demonstrated.
-5. Do not accept payment until the deliverable and support process are ready.
+## Important status and limitations
+This is an early playable prototype, not a finished commercial game. It currently uses simple geometric Canvas sprites rather than finished anime character art or animations. The hero names and weapon classes are present, but full story chapters, god NPCs, Titan campaign, equipment inventory, skill trees, sound, accessibility options and polished art are not yet implemented.
+- Local save is device/browser-specific and may be lost if app/browser data is cleared.
+- No accounts, multiplayer, cloud saves, ads, analytics SDKs or payments.
+- Browser and Android device compatibility still require playtesting.
+- Android source is a WebView wrapper; the project has not yet been compiled or tested as an APK.
 
-Revenue targets are experiments, not guarantees.
+## Run locally
+Open `index.html` in a modern browser or use the GitHub Pages site:
+https://hnam09892-web.github.io/arena-bot/
+
+Android source project:
+https://github.com/hnam09892-web/arena-bot/tree/main/android
+
+## Zero-cost policy
+No paid assets, services, domain, advertising, in-app purchases or developer registration are included. Do not incur fees or publish under the owner's identity without explicit approval.
