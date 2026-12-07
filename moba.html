@@ -34,7 +34,7 @@ function draw(){
 g.clearRect(0,0,W,H);
 /* hand-painted fantasy battlefield base */
 let sky=g.createLinearGradient(0,0,W,H);sky.addColorStop(0,'#315d4c');sky.addColorStop(.5,'#1e4b40');sky.addColorStop(1,'#183a3c');g.fillStyle=sky;g.fillRect(0,0,W,H);
-function blob(x,y,rx,ry,color){g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,rand(-.15,.15),0,Math.PI*2);g.fill()}
+function blob(x,y,rx,ry,color){g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,((i%7)-3)*.025,0,Math.PI*2);g.fill()}
 for(let i=0;i<95;i++){let x=(i*137.5+31)%W,y=(i*83.7+19)%H;blob(x,y,10+(i%5)*5,7+(i%4)*4,i%3===0?'#37684b':i%3===1?'#285740':'#47734c')}
 /* river with banks and highlights */
 g.save();g.beginPath();g.moveTo(-30,322);g.bezierCurveTo(210,255,280,370,485,333);g.bezierCurveTo(650,300,760,300,990,365);g.lineTo(990,420);g.bezierCurveTo(740,352,660,362,490,390);g.bezierCurveTo(260,425,200,320,-30,385);g.closePath();g.fillStyle='#276b78';g.fill();g.strokeStyle='#83c9bb';g.lineWidth=5;g.stroke();g.globalAlpha=.35;g.strokeStyle='#b3e9d9';g.lineWidth=2;for(let i=0;i<13;i++){let x=i*83-20,y=350+Math.sin(i*2)*17;g.beginPath();g.moveTo(x,y);g.lineTo(x+35,y-4);g.stroke()}g.restore();
@@ -55,13 +55,37 @@ for(let t of towers){if(!t.alive)continue;let col=t.team?'#ee7890':'#7dd8f0';g.s
 for(let m of minions)if(m.alive){g.save();g.translate(m.x,m.y);let col=m.team?'#f17c91':'#7dddf2';g.fillStyle='#27384a';g.beginPath();g.ellipse(0,5,9,11,0,0,7);g.fill();g.fillStyle=col;g.beginPath();g.arc(0,-5,7,0,7);g.fill();g.fillStyle='#f3dfb8';g.fillRect(-3,-7,6,2);g.strokeStyle='#d7dce1';g.lineWidth=2;g.beginPath();g.moveTo(6,-2);g.lineTo(13,-11);g.stroke();g.restore()}
 /* hero characters with distinct silhouettes and role-coded outfits */
 for(let u of units){if(!u.alive)continue;g.save();g.translate(u.x,u.y);
-if(u.player){g.shadowColor='#8df7ec';g.shadowBlur=22;g.fillStyle='#163d4a';g.beginPath();g.ellipse(0,12,22,12,0,0,7);g.fill();g.shadowBlur=0;
-g.fillStyle='#26364c';g.beginPath();g.moveTo(-12,-1);g.lineTo(-22,20);g.lineTo(-4,14);g.lineTo(2,20);g.lineTo(13,0);g.closePath();g.fill();
-g.fillStyle='#d9e7ed';g.beginPath();g.moveTo(-11,-11);g.lineTo(-8,-26);g.lineTo(0,-34);g.lineTo(11,-25);g.lineTo(13,-9);g.lineTo(6,9);g.lineTo(-7,9);g.closePath();g.fill();
-g.fillStyle='#55b8bd';g.beginPath();g.moveTo(-8,-13);g.lineTo(-5,-27);g.lineTo(0,-31);g.lineTo(9,-23);g.lineTo(6,-12);g.closePath();g.fill();
-g.fillStyle='#f0c9a9';g.beginPath();g.arc(0,-25,8,0,7);g.fill();g.fillStyle='#27354a';g.beginPath();g.moveTo(-8,-26);g.lineTo(-8,-34);g.lineTo(2,-38);g.lineTo(11,-30);g.lineTo(6,-28);g.lineTo(0,-31);g.closePath();g.fill();
-g.strokeStyle='#ffe6a4';g.lineWidth=5;g.beginPath();g.moveTo(12,-5);g.lineTo(26,-28);g.stroke();g.fillStyle='#a9f4ee';g.beginPath();g.arc(26,-29,5,0,7);g.fill();
-g.strokeStyle='#eaf8ff';g.lineWidth=2;g.beginPath();g.arc(0,0,25,-2.7,-.4);g.stroke();
+if(u.player){
+const bob=Math.sin(elapsed*8)*2.2, stride=Math.sin(elapsed*11)*3, cape=Math.sin(elapsed*5)*5;
+g.translate(0,bob);
+/* soft contact shadow and aura */
+g.fillStyle='#102b35';g.beginPath();g.ellipse(0,13,25,12,0,0,7);g.fill();
+g.save();g.globalAlpha=.23;g.shadowColor='#74fff0';g.shadowBlur=25;g.fillStyle='#74fff0';g.beginPath();g.ellipse(0,2,27,29,0,0,7);g.fill();g.restore();
+/* split flowing cloak */
+g.fillStyle='#253750';g.beginPath();g.moveTo(-8,-10);g.quadraticCurveTo(-25,-2,-19+cape,-2);g.lineTo(-31+cape,22);g.quadraticCurveTo(-13,16,-3,9);g.closePath();g.fill();
+g.fillStyle='#3e6480';g.beginPath();g.moveTo(2,-8);g.quadraticCurveTo(19,-2,22+cape,8);g.lineTo(18+cape,23);g.quadraticCurveTo(7,15,2,10);g.closePath();g.fill();
+/* articulated legs and boots */
+g.strokeStyle='#d7e3e9';g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(-6,6);g.lineTo(-9+stride,17);g.moveTo(6,6);g.lineTo(9-stride,17);g.stroke();
+g.strokeStyle='#26384e';g.lineWidth=8;g.beginPath();g.moveTo(-9+stride,17);g.lineTo(-13+stride,20);g.moveTo(9-stride,17);g.lineTo(13-stride,20);g.stroke();
+/* chest armor silhouette */
+g.fillStyle='#dce8e8';g.beginPath();g.moveTo(-12,-12);g.lineTo(-9,-24);g.lineTo(0,-29);g.lineTo(10,-24);g.lineTo(13,-11);g.lineTo(8,8);g.lineTo(-8,8);g.closePath();g.fill();
+g.fillStyle='#398e94';g.beginPath();g.moveTo(-8,-12);g.lineTo(-6,-23);g.lineTo(0,-26);g.lineTo(7,-22);g.lineTo(5,-10);g.lineTo(0,4);g.closePath();g.fill();
+/* gold filigree on breastplate */
+g.strokeStyle='#f6d58c';g.lineWidth=2;g.beginPath();g.moveTo(-7,-18);g.lineTo(0,-10);g.lineTo(7,-18);g.moveTo(0,-10);g.lineTo(0,3);g.stroke();
+/* shoulder guards and arms */
+g.fillStyle='#f2d69a';g.beginPath();g.arc(-12,-16,6,0,7);g.arc(12,-16,6,0,7);g.fill();
+g.strokeStyle='#e7c5a8';g.lineWidth=5;g.beginPath();g.moveTo(-12,-10);g.lineTo(-17+stride*.3,-1);g.moveTo(12,-10);g.lineTo(16,0);g.stroke();
+/* face, hair and crown */
+g.fillStyle='#f0c8a8';g.beginPath();g.ellipse(0,-31,7.5,9,0,0,7);g.fill();
+g.fillStyle='#27344b';g.beginPath();g.moveTo(-8,-32);g.lineTo(-7,-41);g.lineTo(-1,-46);g.lineTo(8,-41);g.lineTo(9,-31);g.lineTo(4,-35);g.lineTo(0,-38);g.lineTo(-5,-32);g.closePath();g.fill();
+g.fillStyle='#526b85';g.beginPath();g.moveTo(-7,-39);g.lineTo(-1,-45);g.lineTo(8,-41);g.lineTo(5,-37);g.lineTo(-2,-39);g.closePath();g.fill();
+g.fillStyle='#e8f7f6';g.fillRect(-4,-32,3,1.5);g.fillRect(3,-32,3,1.5);
+/* long luminous sword, hilt and guard */
+g.save();g.translate(17,-4);g.rotate(-.18+Math.sin(elapsed*3)*.025);
+g.shadowColor='#9cfbf0';g.shadowBlur=16;g.fillStyle='#bdfcf3';g.beginPath();g.moveTo(-2,-2);g.lineTo(2,-2);g.lineTo(4,-34);g.lineTo(0,-43);g.lineTo(-4,-34);g.closePath();g.fill();
+g.shadowBlur=0;g.strokeStyle='#f6d58c';g.lineWidth=3;g.beginPath();g.moveTo(-7,-4);g.lineTo(7,-4);g.moveTo(0,-5);g.lineTo(0,7);g.stroke();g.restore();
+/* character outline rim light */
+g.strokeStyle='#c9fff5';g.lineWidth=1.4;g.globalAlpha=.7;g.beginPath();g.arc(0,-17,22,-2.8,-.35);g.stroke();g.globalAlpha=1;
 }else{let col=u.team?'#ed7189':'#70cbe5';g.shadowColor=col;g.shadowBlur=10;g.fillStyle=u.team?'#653346':'#284c66';g.beginPath();g.ellipse(0,5,16,19,0,0,7);g.fill();g.shadowBlur=0;g.fillStyle=col;g.beginPath();g.arc(0,-11,11,0,7);g.fill();g.fillStyle='#f1d8bd';g.beginPath();g.arc(0,-12,6,0,7);g.fill();g.fillStyle='#243348';g.fillRect(-9,-21,18,5);
 if(u.role==='mage'){g.strokeStyle='#c6a8ff';g.lineWidth=4;g.beginPath();g.moveTo(12,-1);g.lineTo(20,-26);g.stroke();g.fillStyle='#d4baff';g.beginPath();g.arc(20,-28,5,0,7);g.fill()}
 else if(u.role==='marksman'){g.strokeStyle='#f6d89b';g.lineWidth=3;g.beginPath();g.moveTo(9,-2);g.lineTo(22,-17);g.stroke();g.beginPath();g.arc(20,-17,6,-1,1);g.stroke()}
