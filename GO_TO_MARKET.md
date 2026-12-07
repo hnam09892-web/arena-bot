@@ -1,25 +1,37 @@
-# ARENA BOT — Kế hoạch doanh thu đầu tiên
+# ARENA BOT: LAST STAND — Go-to-market experiment
 
-## Định vị
-Sân chơi mini-game kiến thức cho học sinh và game thủ phổ thông. MVP hiện có game demo miễn phí; sản phẩm số dự kiến là các bộ câu hỏi theo chủ đề có đáp án và giải thích.
+## Product
+A free-to-play browser survival arena game. The player dodges waves of enemies, automatically attacks the nearest target, collects energy, chooses randomized upgrades, and faces a boss at 60 seconds. A run lasts up to 90 seconds.
 
-## Gói thử nghiệm đề xuất
-- Quiz Pack 50 câu: 19.000đ.
-- Physics Challenge: 29.000đ.
-- Quiz theo yêu cầu: báo giá theo phạm vi.
+## First validation goal
+Do not optimize for revenue before proving repeat play.
 
-Đây là giả thuyết giá để kiểm tra nhu cầu, chưa phải đơn hàng hoặc doanh thu thực tế. Chưa nhận thanh toán cho tới khi nội dung hoàn chỉnh và quy trình giao hàng sẵn sàng.
+Recruit 20–30 testers and record:
+- How many start a second run.
+- Median survival time.
+- Where players lose or quit.
+- Whether they share the game with a friend.
+- Device/browser issues and control feedback.
 
-## Mục tiêu
-- 10–20 người dùng thử.
-- Mục tiêu doanh thu đầu tiên: 100.000đ từ khách hàng thật.
-- Theo dõi số người thử, số người hỏi mua, đơn đã thanh toán, doanh thu, chi phí và phản hồi.
+Initial product signals to aim for (hypotheses, not guarantees):
+- At least 40% of testers voluntarily start a second run.
+- At least 25% share or invite a friend.
+- No critical gameplay bugs on common mobile browsers.
 
-## Tin nhắn mời dùng thử
-Chào bạn! Mình đang thử nghiệm ARENA BOT – mini-game đấu trí 60 giây với câu hỏi kiến thức tổng hợp. Bạn có thể chơi thử miễn phí trên trình duyệt và góp ý về độ vui, độ khó và trải nghiệm. Cảm ơn bạn!
+## Monetization hypothesis
+Keep the core game free. If players return, test optional cosmetic-only purchases:
+- Alternate pilot/ship skins.
+- Arena visual themes.
+- Cosmetic effects for dash and weapon shots.
 
-## Nguyên tắc
-- Không spam, mua tương tác hoặc đánh giá giả.
-- Không tuyên bố có AI, đăng nhập, thanh toán hoặc bảng xếp hạng khi chưa xây xong.
-- Không nhận tiền trước khi sản phẩm hoàn thiện và cách giao hàng rõ ràng.
-- Không chi tiền nếu chưa có phê duyệt.
+Possible price tests: 9,000–19,000 VND per cosmetic pack. These are hypotheses, not validated prices. Do not sell paid power, extra lives that distort competition, or anything before the cosmetic assets and delivery are real.
+
+## Zero-cost launch
+1. Share the public GitHub Pages URL with a small group of relevant communities, without spamming.
+2. Ask testers for specific feedback after 2–3 runs.
+3. Fix control, difficulty and performance issues.
+4. Only after retention is visible, prepare a real cosmetic pack and a clear manual delivery process.
+5. Add a payment provider only after checking fees, terms, refund handling and local legal/tax requirements.
+
+## Current constraints
+Single-player; no accounts, multiplayer, online leaderboard, cloud save, payment gateway, or analytics backend. Best score is stored locally on the player's device. No revenue is currently generated or guaranteed.
