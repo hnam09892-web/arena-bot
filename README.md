@@ -1,34 +1,27 @@
-# ARENA BOT — MVP 1.0
+# ARENA BOT: LAST STAND — Alpha 2.0
 
-Bản MVP là website tĩnh, chạy trực tiếp trên trình duyệt, không cần máy chủ.
+ARENA BOT is a browser-based, single-player survival arena game. The current main product is an action-survival game, not the earlier 10-question quiz.
 
-## Tính năng hiện có
-- Trang giới thiệu ARENA BOT.
-- Mini-game Đấu trí 60 giây với 10 câu hỏi, chấm điểm, đồng hồ và giải thích đáp án.
-- Lưu kỷ lục trên thiết bị bằng localStorage.
-- Chia sẻ kết quả.
-- Khu vực giới thiệu các gói nội dung số thử nghiệm.
+## Gameplay
+- Survive for up to 90 seconds in a sci-fi arena.
+- Move with WASD / arrow keys on desktop or the virtual joystick on touch devices.
+- The character automatically fires at the nearest enemy.
+- Dash to escape danger (5-second cooldown).
+- Defeat drones, runners, tanks and a boss that appears at 60 seconds.
+- Collect energy orbs, level up and choose one of three randomized upgrades.
+- Best score is stored locally in the current browser/device.
 
-## Chưa có
-- AI kết nối API/mô hình ngôn ngữ.
-- Đăng ký/đăng nhập và cơ sở dữ liệu.
-- Bảng xếp hạng trực tuyến.
-- Cổng thanh toán, đơn hàng hoặc giao hàng tự động.
-- Thu thập thông tin khách hàng. Nút quan tâm chỉ sao chép nội dung tin nhắn.
+## Current limitations
+- Single-player only; no accounts, online leaderboard, multiplayer, server-side saves, cloud sync, or payment processing.
+- Local best score is device/browser-specific and can be cleared by the user.
+- Game balance and browser/device compatibility still require broader playtesting.
+- No real-money purchase is currently enabled.
 
-## Chạy thử
-Mở `index.html` bằng trình duyệt hiện đại.
+## Product validation before monetization
+1. Recruit 20–30 people to play several runs.
+2. Measure replay rate, average survival time, quit points, and sharing.
+3. Fix bugs and rebalance difficulty from playtest feedback.
+4. Test optional cosmetic packs or themed arena skins only after repeat play is demonstrated.
+5. Do not accept payment until the deliverable and support process are ready.
 
-## Xuất bản GitHub Pages
-1. Mở Settings → Pages.
-2. Chọn Deploy from a branch.
-3. Chọn branch `main`, folder `/(root)`, nhấn Save.
-4. Đợi GitHub Pages triển khai và hiển thị URL.
-
-## Kế hoạch kiểm chứng doanh thu
-1. Hoàn thiện bộ câu hỏi trả phí trước khi nhận tiền.
-2. Mời 10–20 người dùng thử, xin phản hồi.
-3. Chỉ nhận thanh toán khi nội dung, giá và cách giao hàng đã rõ.
-4. Theo dõi số người dùng thử, đơn thanh toán, doanh thu, chi phí và phản hồi.
-
-Mục tiêu 100.000đ là mục tiêu thử nghiệm, không phải cam kết doanh thu.
+Revenue targets are experiments, not guarantees.
