@@ -136,7 +136,7 @@ func _make_base(pos: Vector3, color: Color) -> void:
 func _build_player() -> void:
 	player = CharacterBody3D.new()
 	player.name = "Auren_Player"
-	player.position = Vector3(0, 0.1, 10)
+	player.position = Vector3(0, 1.0, 10)
 	player.collision_layer = 2
 	player.collision_mask = 1
 	add_child(player)
@@ -203,7 +203,7 @@ func _build_enemies() -> void:
 	for i in range(4):
 		var enemy := CharacterBody3D.new()
 		enemy.name = "Enemy_%d" % i
-		enemy.position = Vector3(randf_range(-5, 5), 0.1, randf_range(-10, -5))
+		enemy.position = Vector3(randf_range(-5, 5), 1.0, randf_range(-10, -5))
 		enemy.collision_layer = 4
 		enemy.collision_mask = 0
 		add_child(enemy)
@@ -383,4 +383,4 @@ func _update_hud() -> void:
 
 func _respawn_player() -> void:
 	player_hp = 100.0
-	player.position = Vector3(0, 0.1, 10)
+	player.position = Vector3(0, 1.0, 10)
