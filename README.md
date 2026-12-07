@@ -1,34 +1,38 @@
-# ARENA BOT: GODS vs TITANS — RPG Prototype 0.1
+# ARENA BOT — MOBA Prototype 0.4
 
-An original anime-inspired, single-player action RPG prototype about divine champions fighting ancient Titans.
+An original, anime-inspired fantasy MOBA prototype. This project is inspired by the 5v5 lane-based game genre; it does not use Liên Quân Mobile's characters, art, audio, names, or proprietary map.
 
-## Current playable prototype
-- Choose one of two heroes: RYUEN or AIRA.
-- Choose among seven divine weapon styles: Solar Blade, Moonfang Daggers, Titanbreaker, Stormcaller Spear, Celestial Bow, Aether Twin Pistols, Astral Staff.
-- Top-down arena combat with keyboard controls (WASD / arrows) and mobile virtual joystick.
-- Weapon-specific attack behavior, enemy waves, XP orbs and level-up perks.
-- First chapter objective: defeat eight fallen enemies, then defeat Grahmor, the Titan Herald.
-- Boss has two phases and fires radial projectile patterns.
-- Local progress stored on the current browser/device.
+## Open the game
+- GitHub Pages: https://hnam09892-web.github.io/arena-bot/
+- Direct game source: https://github.com/hnam09892-web/arena-bot/blob/main/moba.html
+
+The Pages homepage redirects to `moba.html`.
+
+## Current prototype features
+- 2D Canvas fantasy battlefield with three visible lanes, river, jungle and towers.
+- One player-controlled fighter, keyboard controls and a mobile joystick.
+- Basic attack, dash, area attack and ranged ultimate.
+- Bot-controlled allied and enemy units.
+- Minion waves spawn on all three lanes.
+- Basic tower attacks and health bars.
+- Offline, local single-player simulation.
 
 ## Controls
-- Desktop: WASD or arrow keys to move; Space to dash.
-- Mobile: virtual joystick to move; LƯỚT button to dash.
-- Attacks are automatic toward the nearest enemy; weapon determines attack style.
+- Desktop: WASD or arrow keys to move; J or attack button for basic attack; 1, 2, 3 for skills.
+- Mobile: use the left joystick to move and the right-side buttons to attack/cast skills.
+- Tap VÀO TRẬN to start; tap CHƠI LẠI after a match ends.
 
-## Important status and limitations
-This is an early playable prototype, not a finished commercial game. It currently uses simple geometric Canvas sprites rather than finished anime character art or animations. The hero names and weapon classes are present, but full story chapters, god NPCs, Titan campaign, equipment inventory, skill trees, sound, accessibility options and polished art are not yet implemented.
-- Local save is device/browser-specific and may be lost if app/browser data is cleared.
-- No accounts, multiplayer, cloud saves, ads, analytics SDKs or payments.
-- Browser and Android device compatibility still require playtesting.
-- Android source is a WebView wrapper; the project has not yet been compiled or tested as an APK.
+## Release status — prototype, not a finished commercial game
+This is a development build intended for early playtesting. It is not equivalent in scope or polish to a complete commercial MOBA. In particular:
+- No real 5v5 online multiplayer, matchmaking, accounts or server.
+- No finished hero selection, multiple fully distinct playable heroes, item shop, ranked mode, chat or social features.
+- Character art and effects are drawn with Canvas primitives; there are no production-quality 3D models or finished sprite sheets.
+- Full balance, objective flow, base/tower progression and win/loss paths need comprehensive gameplay testing.
+- No APK has been compiled, signed or tested on Android hardware.
+- Browser/device compatibility and accessibility still need testing.
 
-## Run locally
-Open `index.html` in a modern browser or use the GitHub Pages site:
-https://hnam09892-web.github.io/arena-bot/
+## Privacy and cost
+The prototype runs locally in the browser. It does not include accounts, analytics SDKs, ads, payment processing or cloud saves. No paid assets or services are required. Do not add paid services or publish paid features without the owner's explicit approval.
 
-Android source project:
-https://github.com/hnam09892-web/arena-bot/tree/main/android
-
-## Zero-cost policy
-No paid assets, services, domain, advertising, in-app purchases or developer registration are included. Do not incur fees or publish under the owner's identity without explicit approval.
+## Android source
+The Android project is a starter WebView wrapper. The MOBA HTML is stored under `android/app/src/main/assets/moba.html`, but the Android launcher has not yet been verified to load it, and no installable APK is available yet.
